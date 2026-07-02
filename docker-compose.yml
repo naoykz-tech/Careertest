@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # MySQL データベース
+  mysql:
+    image: mysql:8.0
+    container_name: careertest_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: careertest_db
+      MYSQL_USER: careertest_user
+      MYSQL_PASSWORD: careertest_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - careertest_network
+
+  # PHP + Laravel
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: careertest_app
+    restart: always
+    working_dir: /app
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: careertest_db
+      DB_USERNAME: careertest_user
+      DB_PASSWORD: careertest_password
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - mysql
+    networks:
+      - careertest_network
+    command: php artisan serve --host=0.0.0.0
+
+  # Node.js + React
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: careertest_frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+    networks:
+      - careertest_network
+
+volumes:
+  mysql_data:
+
+networks:
+  careertest_network:
+    driver: bridge
