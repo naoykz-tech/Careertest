@@ -1,0 +1,160 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+/* --- Start --- */
+.start {
+  text-align: center;
+}
+.start__title {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+.start__lead {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+/* --- Buttons --- */
+.button {
+  font-size: 1rem;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #111827;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+.button:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.button--primary {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #fff;
+}
+.button--primary:hover:not(:disabled) {
+  background: #4f46e5;
+}
+
+/* --- Progress --- */
+.progress {
+  margin-bottom: 24px;
+}
+.progress__label {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+.progress__track {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress__fill {
+  height: 100%;
+  background: #6366f1;
+  transition: width 0.25s ease;
+}
+
+/* --- Question --- */
+.question-card__body {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.question-card__choices {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.choice {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 2px solid #e5e7eb;
+  background: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.choice:hover {
+  border-color: #c7d2fe;
+}
+.choice--selected {
+  border-color: #6366f1;
+  background: #eef2ff;
+}
+
+.quiz__actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+}
+
+/* --- Result --- */
+.result {
+  text-align: center;
+}
+.result__title {
+  font-size: 1.75rem;
+  margin-bottom: 20px;
+}
+.result__subtitle {
+  font-size: 1.1rem;
+  margin: 28px 0 8px;
+}
+.occupation {
+  background: #eef2ff;
+  border-radius: 12px;
+  padding: 20px;
+}
+.occupation__lead {
+  color: #6b7280;
+  margin: 0 0 4px;
+}
+.occupation__name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #4f46e5;
+  margin: 0 0 8px;
+}
+.occupation__description {
+  color: #444;
+  margin: 0;
+}
+.result .button--primary {
+  margin-top: 24px;
+}
+
+/* --- Status --- */
+.status {
+  text-align: center;
+  color: #555;
+}

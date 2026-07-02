@@ -9,16 +9,19 @@
 
 ## 🛠️ 使用技術
 
+構成（フロント SPA + REST API の分離型）は維持しつつ、各技術を最新版で構築しています。
+
 ### フロントエンド
-- React 18
+- React 19
 - TypeScript
-- Vite
-- Recharts（5角形グラフ用）
+- Vite 8
+- Recharts 3（5角形グラフ用）
+- React Router 7
 
 ### バックエンド
-- PHP
-- Laravel 10
-- MySQL 8.0
+- PHP 8.4
+- Laravel 12
+- MySQL 8.4
 
 ### 開発環境
 - Docker Compose
@@ -38,12 +41,52 @@ Careertest/
 │   └── .env                # 環境変数
 ├── frontend/               # React フロントエンド
 │   ├── src/
+│   │   ├── api/            # APIクライアント
 │   │   ├── components/     # React コンポーネント
 │   │   ├── pages/          # ページコンポーネント
+│   │   ├── types.ts        # 型定義
 │   │   └── App.tsx
 │   └── package.json
 ├── docker-compose.yml      # Docker 設定
+├── questionnaire_points.md # 設問・配点の設計
 └── README.md               # このファイル
+```
+
+## ▶️ セットアップと起動
+
+Docker Compose で3サービス（DB / バックエンド / フロントエンド）を一括起動します。
+
+```bash
+docker compose up --build
+```
+
+初回起動時、バックエンドコンテナが自動で以下を実行します。
+
+- Composer 依存のインストール
+- DB の起動待機 → マイグレーション & シード（設問・職種データの投入）
+
+起動後にアクセスできます。
+
+| サービス | URL |
+|----------|-----|
+| フロントエンド（診断画面） | http://localhost:5173 |
+| バックエンド API | http://localhost:8000/api |
+
+### 主なAPIエンドポイント
+
+| メソッド | パス | 説明 |
+|----------|------|------|
+| GET | `/api/questions` | 10問と選択肢を取得 |
+| POST | `/api/diagnose` | 回答（`{"choiceIds": number[]}`）から5パラメータと判定職種を返す |
+
+### テスト
+
+```bash
+# バックエンド（PHPUnit）
+docker compose exec backend php artisan test
+
+# フロントエンド（型チェック + ビルド）
+docker compose exec frontend npm run build
 ```
 
 ## 🚀 開発フェーズ
@@ -85,6 +128,6 @@ Careertest/
 営業、エンジニア、デザイナー、マネージャー、コンサルタント、
 カウンセラー、企画職、事務職、研究職、医療職
 
----
-
-**Next: バックエンド環境の初期化**
+回答から算出した5パラメータのベクトルと、各職種の理想プロフィールとの
+**コサイン類似度**を比較し、最も近い職種を判定します（判定方式の詳細は
+`questionnaire_points.md` を参照）。
